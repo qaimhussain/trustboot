@@ -1,0 +1,32 @@
+# Build output
+build/
+
+# FreeRTOS vendored kernel (downloaded by setup.sh)
+freertos/
+
+# micro-ecc library (downloaded by setup.sh)
+lib/micro-ecc/
+
+# ECDSA signing keys (NEVER commit private keys!)
+keys/
+
+# Editor / IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Attack simulation logs
+logs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Node.js Dashboard
+node_modules/
+
