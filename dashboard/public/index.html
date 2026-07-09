@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustBoot Simulation Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for sleek typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb primary"></div>
+        <div class="glow-orb danger"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>TrustBoot <span>Operations Dashboard</span></h1>
+            <p>Live attacker simulation and firmware verification</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Controls Panel -->
+            <section class="panel controls-panel">
+                <h2>Launch Operations</h2>
+                <div class="button-group">
+                    <button class="btn btn-boot" onclick="runAction('run')" id="btn-run">
+                        <span class="icon">🚀</span> Boot Legitimate Firmware
+                    </button>
+                    
+                    <div class="attack-group">
+                        <h3>Simulate Attacks</h3>
+                        <button class="btn btn-attack" onclick="runAction('attack-corrupt')" id="btn-corrupt">
+                            <span class="icon">⚡</span> Attack: Corrupt Bytes
+                        </button>
+                        <button class="btn btn-attack" onclick="runAction('attack-strip-sig')" id="btn-strip">
+                            <span class="icon">✂️</span> Attack: Strip Signature
+                        </button>
+                        <button class="btn btn-attack" onclick="runAction('attack-swap-payload')" id="btn-swap">
+                            <span class="icon">🔄</span> Attack: Swap Payload
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Terminal Panel -->
+            <section class="panel terminal-panel">
+                <div class="terminal-header">
+                    <div class="traffic-lights">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span class="terminal-title">QEMU UART Output</span>
+                    <div class="status-indicator" id="connection-status">Idle</div>
+                </div>
+                <div class="terminal-window" id="terminal-output">
+                    <div class="terminal-line placeholder">Select an operation to start streaming logs...</div>
+                </div>
+            </section>
+
+            <!-- History Panel -->
+            <section class="panel history-panel">
+                <h2>Execution History</h2>
+                <div class="table-container">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Action</th>
+                                <th>Expected</th>
+                                <th>Actual</th>
+                                <th>Defense Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
